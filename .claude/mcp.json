@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "terraform": {
+      "description": "Terraform MCP Server - integración con Terraform Registry APIs para automatización IaC",
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "hashicorp/terraform-mcp-server:0.2.3"
+      ]
+    },
+    "grafana": {
+      "description": "Grafana MCP - gestión de dashboards de monitoreo y observabilidad",
+      "command": "mcp-grafana",
+      "args": [],
+      "env": {
+        "GRAFANA_URL": "http://localhost:3000",
+        "GRAFANA_SERVICE_ACCOUNT_TOKEN": "<your service account token>"
+      }
+    },
+    "pulumi": {
+      "description": "Pulumi MCP - descubrimiento y gestión de recursos cloud con IaC",
+      "command": "npx",
+      "args": ["-y", "@pulumi/mcp-server@latest", "stdio"]
+    }
+  }
+}
